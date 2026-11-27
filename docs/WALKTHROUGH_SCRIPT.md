@@ -1,60 +1,61 @@
-# 3-minute walkthrough script (advanced build)
+# 3-minute walkthrough script (full platform)
 
 Chrome, 1080p, full-screen app. Keep it under 3:00. Speak clearly.
 
-## 0:00 – 0:15 · The problem
+## 0:00 – 0:15 · Problem + platform
 
-"This is SwasthyaVaani. Seniors in India struggle with small text and complex app menus. We removed the screen from the task — you just speak, and the app finds care near you."
+"Namaste. This is SwasthyaVaani — a voice-first healthcare platform for elderly India. Seniors struggle with tiny text and complex menus, so we removed the screen from the task: just speak."
 
-Show the homepage: large mic, language toggle, nearby-doctors panel, clinic map.
+Show the dashboard: KPIs, health tip and the left navigation with 10 sections.
 
-## 0:15 – 0:35 · Language + map + doctors
+## 0:15 – 0:35 · Language + doctors + map
 
-Click **తెలుగు / हिन्दी / English** once each, then return to English or Telugu.
+Toggle **తెలుగు / हिन्दी / English**, then return to Telugu or English.
 
-Point at the right column:
+Open **Doctors**: show 8 doctors, specialty filters (general, heart, ENT, dentist, skin, bone, child), search and sort.
 
-"Here are the clinics on a live demo map and the doctors nearby — general physicians, cardiologists, ENT, dentists, skin, bone and child specialists. Tap a doctor card or a map marker to select them."
+Open **Clinic Map**: show color-coded markers, zoom, clinic list.
 
-## 0:35 – 1:25 · Normal booking by voice
+"Here are the clinics near me and every specialist — with ratings, distance, fee and availability."
 
-Tap the mic / use the **Stomach pain + doctor** chip and say:
+## 0:35 – 1:35 · Normal booking by voice
+
+Go to **Voice Assistant**. Tap the mic / use the chips:
 
 > "I have stomach pain, book a doctor."
 
-The app asks for the area. Say **"Hyderabad"** (or use the Hyderabad chip). Show the location pill update and the doctor list.
+App asks for the area → say **"Hyderabad"** → say **"Dr. Rao"**. The booking modal opens; pick a time slot and confirm.
 
-Then say **"Dr. Rao"** (or tap Dr. Rao's **Book** button).
+"Location asked naturally, a specific doctor chosen by voice, a real time slot picked, and a token generated. The confirmation is read aloud."
 
-"The app asked my location naturally, found the clinics, and booked a specific doctor by name. It reads the confirmation aloud with clinic, distance, time and token."
+Show the **Appointments** section with the new booking and the dashboard KPI updating.
 
-Let the spoken confirmation play.
+## 1:35 – 2:10 · Medicines, records, reminders
 
-## 1:25 – 2:05 · Choose a specialist
+Quickly show: **Medicines** → add two Paracetamol → place order → order appears in history.
+**Health Records** → add a record. **Reminders** → add a 8 AM medicine reminder.
 
-Tap the **Heart specialist** chip or the **Heart** filter.
+"The same voice-first principle extends to medicines, records and daily reminders."
 
-"Now I ask for a heart specialist — the map and list filter to the cardiologist, and the same voice booking works."
+## 2:10 – 2:45 · Emergency SOS
 
-## 2:05 – 2:40 · Emergency flow
-
-Tap the **🚨 SOS** button or the **Emergency** chip:
+Tap **🚨 SOS** from the sidebar (or say "emergency").
 
 > "Emergency! Chest pain, I need an ambulance."
 
-Show the red emergency panel: location shared, nearest hospital, ETA and the **Call 108** button.
+Show the red panel: device location shared, nearest hospital, ETA, emergency contacts, SOS log and the **Call 108** button. Say the demo disclaimer is on screen.
 
-"For an emergency the app detects the keyword, picks up my location, shows the nearest hospital and connects me to 108 ambulance."
+"For an emergency the app detects the keyword, grabs my location and connects me to 108."
 
-## 2:40 – 3:00 · Impact + tech
+## 2:45 – 3:00 · Impact + tech
 
-"At scale this turns a frustrating menu into a 30-second conversation. Seniors get independence, families get peace of mind. It is one HTML file — Web Speech API for listening and speaking, no backend, no API keys, Docker and GitHub Pages ready."
+"At scale this turns a frustrating menu into a 30-second conversation. Seniors get independence, families get peace of mind. It is one HTML file — Web Speech API, no backend, no API keys, Docker and GitHub Pages ready."
 
-End on the app with the doctor list and map visible.
+End on the dashboard with appointments visible.
 
 ## Tips
 
-- Use Chrome; allow mic permission. If blocked, use the demo chips — the flow is identical.
+- Use Chrome; allow mic and location permission. If blocked, use the demo chips.
 - Trim dead time; do not exceed 3:00.
-- YouTube title: **SwasthyaVaani — Voice-first doctor booking & emergency assist**
-- Description template is in `docs/SUBMISSION_ANSWERS.md`.
+- YouTube title: **SwasthyaVaani — Voice-first doctor booking, medicines & emergency SOS**
+- Description template in `docs/SUBMISSION_ANSWERS.md`.

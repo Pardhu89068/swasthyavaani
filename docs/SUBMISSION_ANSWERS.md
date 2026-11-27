@@ -15,11 +15,11 @@ Your Round 1 idea was named **SwasthyaVaani**, but the impact text you pasted sa
 
 ## 2. Pain point being solved
 
-Elderly citizens aged 60+ in India, especially in Tier-2 and Tier-3 towns, struggle to book a doctor appointment on a smartphone. Small text, tiny buttons, multiple menus and English-only flows make a simple task exhausting. Many have weak eyesight, low digital literacy or tremors, so typing is difficult. Every time they feel unwell or need a routine check-up — often weekly or monthly — they must call a child or a neighbour for help. This loses them time, privacy and confidence, and creates anxiety for families living in other cities. SwasthyaVaani removes the interface entirely: one tap, then they speak naturally in Telugu, Hindi or English.
+Elderly citizens aged 60+ in India, especially in Tier-2 and Tier-3 towns, struggle with everyday healthcare tasks on a smartphone. Small text, tiny buttons, multiple menus and English-only flows make booking a doctor, ordering medicine or finding the right specialist exhausting. Many have weak eyesight, low digital literacy or tremors, so typing is difficult. In an emergency, fumbling through menus costs precious minutes. Every routine check-up or fever means calling a child or neighbour for help, which costs time, privacy and confidence. SwasthyaVaani removes the interface entirely: one tap, then they speak naturally in Telugu, Hindi or English to find a doctor, book a slot, order medicines or reach an ambulance.
 
 ## 3. Impact in real-world India
 
-At scale, SwasthyaVaani moves seniors from "struggling to type" to "just speaking in my own language." A person who cannot read a small menu can still book a nearby clinic independently, hear the confirmation aloud and walk out with a token number. That restores dignity and independence, reduces dependence on family members, and gives children peace of mind. Clinics get cleaner, earlier bookings; fewer no-shows; and seniors arrive at the right time. We would measure success by the share of voice requests that end in a confirmed appointment without human help, the average booking time (target: under 30 seconds, down from several minutes of tapping or phone calls), repeat usage for the next health issue, and short voice-based satisfaction feedback from seniors and caregivers.
+At scale, SwasthyaVaani moves seniors from "struggling to type" to "just speaking in my own language." A person who cannot read a small menu can find a nearby clinic, see which specialists are available, book a time slot, order medicines, set a reminder and hear every confirmation aloud. In an emergency, saying one word shares their location and connects them to 108 instead of losing minutes to a locked phone. That restores dignity and independence, reduces dependence on family members, and gives children peace of mind. Clinics get cleaner, earlier bookings, fewer no-shows and seniors arrive at the right time. We would measure success by the share of voice requests completed without human help, average task time (target: under 30 seconds versus several minutes of tapping or phone calls), repeat usage for the next health issue, and short voice-based satisfaction feedback from seniors and caregivers.
 
 ## 4. 3-minute screen recording
 
@@ -36,18 +36,16 @@ Recording steps (Windows):
 
 ## 5. GitHub project link
 
-`https://github.com/<your-username>/swasthyavaani`
+`https://github.com/pardhu89068/swasthyavaani`
 
-Push commands from this folder:
+If the repo is not pushed yet, run these two lines from this folder:
 
 ```powershell
-git init
-git add .
-git commit -m "SwasthyaVaani voice-first appointment prototype"
-git branch -M main
-git remote add origin https://github.com/<your-username>/swasthyavaani.git
+git remote add origin https://github.com/pardhu89068/swasthyavaani.git
 git push -u origin main
 ```
+
+GitHub Pages live link: `https://pardhu89068.github.io/swasthyavaani/`
 
 ## 6. How you used Wispr Flow to build
 
