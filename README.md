@@ -39,25 +39,34 @@ docker compose up --build
 2. Repo → **Settings → Pages → Source: Deploy from a branch → main / root**.
 3. The live link will be `https://<username>.github.io/<repo-name>/` and stays up until 2 Dec.
 
+## What the prototype does
+
+- **Language toggle** — Telugu, Hindi, English, with speech synthesis in the same language.
+- **Location step** — asks for the area naturally, or uses `navigator.geolocation`.
+- **Doctor directory** — 8 doctors across general medicine, cardiology, ENT, dentistry, dermatology, orthopaedics and paediatrics, with ratings, distance, fee and availability.
+- **Clinic map** — self-contained SVG demo map with markers per specialty; tap a marker or doctor card.
+- **Normal booking** — "I have stomach pain, book a doctor" → location → doctor name or specialty → spoken confirmation with token.
+- **Emergency** — says `emergency` / `chest pain` / `అత్యవసరం`, picks up location, shows nearest hospital, ETA and a **Call 108** link.
+- **No mic?** Five demo chips and a text input run the exact same logic.
+
 ## Try the demo (no microphone needed)
 
-Three chips under **Demo phrases** run the exact same flow as voice input:
+Chips under the mic run the same flow as voice input:
 
-1. `Stomach pain + book` → instant booking card + spoken confirmation.
-2. `Fever (follow-up)` → app asks a voice follow-up question.
-3. `Yes` → confirms the follow-up and books the appointment.
-
-There is also a **Type instead and test** field for keyboards.
+1. `Stomach pain + doctor` → app asks location.
+2. `Hyderabad` → saves location and reveals doctors + map.
+3. `Dr. Rao` → books that specific doctor.
+4. `Heart specialist` → books the cardiologist.
+5. `🚨 Emergency` → opens the ambulance panel with location and 108 link.
 
 ## Core flow
 
-1. Tap the large pulsing mic.
-2. Speak: *"I have a stomach ache, book a nearby doctor."*
-3. Live transcript appears; app shows a 2-second "understanding" state.
-4. Mock intent detection extracts the symptom and booking intent.
-5. A confirmation card shows doctor, clinic, distance, time and token.
-6. `SpeechSynthesis` reads the confirmation aloud in the selected language.
-7. If only a symptom is spoken, the app asks a follow-up voice question before booking.
+1. Tap the large pulsing mic and speak in your language.
+2. App detects symptom / booking intent and asks for your area.
+3. Nearby clinics and doctors appear on the map and in the directory.
+4. Say a doctor's name or specialty (or tap a card/marker).
+5. Spoken confirmation includes doctor, clinic, distance, time and token.
+6. Emergency keywords open the ambulance panel with location, hospital, ETA and 108 link.
 
 ## Tech
 

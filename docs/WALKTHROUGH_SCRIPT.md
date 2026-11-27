@@ -1,56 +1,60 @@
-# 3-minute walkthrough script
+# 3-minute walkthrough script (advanced build)
 
-Keep the recording at 1080p, Chrome, full-screen app. Speak clearly. Total: ~2:55.
+Chrome, 1080p, full-screen app. Keep it under 3:00. Speak clearly.
 
-## 0:00 – 0:20 · The problem
+## 0:00 – 0:15 · The problem
 
-"Namaste. This is SwasthyaVaani. Elderly citizens in India often cannot type on a small phone or navigate app menus. Booking a doctor becomes something they must ask a child for. So we removed the screen from the task — you just speak."
+"This is SwasthyaVaani. Seniors in India struggle with small text and complex app menus. We removed the screen from the task — you just speak, and the app finds care near you."
 
-Show: homepage with the large pulsing mic and language toggle.
+Show the homepage: large mic, language toggle, nearby-doctors panel, clinic map.
 
-## 0:20 – 0:45 · Language choice
+## 0:15 – 0:35 · Language + map + doctors
 
-Click **తెలుగు / हिन्दी / English** once each so the judges see all three languages work, then return to English (or Telugu).
+Click **తెలుగు / हिन्दी / English** once each, then return to English or Telugu.
 
-"One tap to choose Telugu, Hindi or English."
+Point at the right column:
 
-## 0:45 – 1:35 · Core flow by voice (main demo)
+"Here are the clinics on a live demo map and the doctors nearby — general physicians, cardiologists, ENT, dentists, skin, bone and child specialists. Tap a doctor card or a map marker to select them."
 
-Tap the mic. Say clearly:
+## 0:35 – 1:25 · Normal booking by voice
 
-> "I have a stomach ache, book a nearby doctor."
+Tap the mic / use the **Stomach pain + doctor** chip and say:
 
-Let the live transcript build. Point at the 2-second thinking state.
+> "I have stomach pain, book a doctor."
 
-"See the transcript appear as I speak. The app detects the symptom and the booking intent, without any backend or API key."
+The app asks for the area. Say **"Hyderabad"** (or use the Hyderabad chip). Show the location pill update and the doctor list.
 
-Then point at the confirmation card:
+Then say **"Dr. Rao"** (or tap Dr. Rao's **Book** button).
 
-"Dr. Sharma, 2 kilometres away, booked today at 5 PM, token number shown — and the same message is read aloud."
+"The app asked my location naturally, found the clinics, and booked a specific doctor by name. It reads the confirmation aloud with clinic, distance, time and token."
 
-Let the speech audio play.
+Let the spoken confirmation play.
 
-## 1:35 – 2:25 · Follow-up flow
+## 1:25 – 2:05 · Choose a specialist
 
-Tap reset, then tap the **Fever (follow-up)** chip (or say "I have fever" by voice).
+Tap the **Heart specialist** chip or the **Heart** filter.
 
-"Now I only say a symptom — no booking command."
+"Now I ask for a heart specialist — the map and list filter to the cardiologist, and the same voice booking works."
 
-Let the app ask: *"It sounds like you have fever. Would you like a doctor appointment? Say yes."*
+## 2:05 – 2:40 · Emergency flow
 
-Tap the mic and say **"Yes"**. Show the booked card again.
+Tap the **🚨 SOS** button or the **Emergency** chip:
 
-"The app asks one short voice question, hears the answer, and completes the booking."
+> "Emergency! Chest pain, I need an ambulance."
 
-## 2:25 – 2:55 · Impact and tech
+Show the red emergency panel: location shared, nearest hospital, ETA and the **Call 108** button.
 
-"At scale this turns a frustrating menu into a 30-second conversation. It gives seniors independence and gives their children peace of mind. The whole prototype is a single HTML file — Web Speech API for listening and speaking, no backend, no keys, and it runs in Docker and on GitHub Pages."
+"For an emergency the app detects the keyword, picks up my location, shows the nearest hospital and connects me to 108 ambulance."
 
-End on the app screen with the confirmation card visible.
+## 2:40 – 3:00 · Impact + tech
 
-## Recording tips
+"At scale this turns a frustrating menu into a 30-second conversation. Seniors get independence, families get peace of mind. It is one HTML file — Web Speech API for listening and speaking, no backend, no API keys, Docker and GitHub Pages ready."
 
-- Use headphones with a mic, or your system mic; check audio before recording.
-- If mic permission is denied during recording, use the demo chips — the flow is identical.
-- Do not exceed 3:00; trim dead time before uploading.
-- Add a short title and description on YouTube with the repo link.
+End on the app with the doctor list and map visible.
+
+## Tips
+
+- Use Chrome; allow mic permission. If blocked, use the demo chips — the flow is identical.
+- Trim dead time; do not exceed 3:00.
+- YouTube title: **SwasthyaVaani — Voice-first doctor booking & emergency assist**
+- Description template is in `docs/SUBMISSION_ANSWERS.md`.
