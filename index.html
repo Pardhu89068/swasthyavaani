@@ -383,6 +383,93 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function save(){try{localStorage.setItem('sv-app',JSON.stringify(DB))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('sv-app'))||null}catch(e){return null}}
 
+/* ---------- full static translation (HTML labels, placeholders, options) ---------- */
+var ZW=/[\u200C\u200D\uFEFF]/g;
+function norm(s){return String(s==null?'':s).replace(ZW,'').trim()}
+var IX={
+  'స్వస్థ్యవాణి':['स्वस्थ्यवाणी','SwasthyaVaani'],
+  'Voice-first healthcare':['वॉइस फर्स्ट हेल्थकेयर','Voice-first healthcare'],
+  '🚨 SOS / Emergency':['🚨 SOS / आपातकाल','🚨 SOS / Emergency'],
+  'SwasthyaVaani · Prototype':['स्वस्थ्यवाणी · प्रोटोटाइप','SwasthyaVaani · Prototype'],
+  'No backend · No API keys':['कोई बैकेंड · कोई API की नहीं','No backend · No API keys'],
+  'డాష్‍బోర్డ్':['डैशबोर्ड','Dashboard'],
+  'VOICE-FIRST HEALTHCARE':['वॉइस-फर्स्ट हेल्थकेयर','VOICE-FIRST HEALTHCARE'],
+  'ఇటీవలి కార్యకలాపాలు':['हाल की गतिविधियाँ','Recent activity'],
+  'ACTIVITY':['गतिविधि','ACTIVITY'],
+  'నేటి ఆరోగ్య చిట్కా':['आज की स्वास्थ्य टिप','Today’s health tip'],
+  'HEALTH TIP':['स्वास्थ्य टिप','HEALTH TIP'],
+  'మరో చిట్కా':['एक और टिप','Another tip'],
+  'మాట్లాడండి →':['बोलिए →','Speak →'],
+  'తొందరగా చేయండి':['जल्दी करें','Quick actions'],
+  'మైక్ నొక్కి మాట్లాడండి':['माइक दबाकर बोलिए','Tap the mic and speak'],
+  'సంభాషణ':['बातचीत','Conversation'],
+  'VOICE ASSISTANT':['वॉइस असिस्टेंट','VOICE ASSISTANT'],
+  'టైప్ చేసి కూడా టెస్ట్ చేయండి...':['टाइप करके भी टेस्ट करें...','Type here to test too...'],
+  'పంపండి':['भेजें','Send'],
+  'డాక్టర్లు & నిపుణులు':['डॉक्टर और विशेषज्ञ','Doctors & specialists'],
+  'డాక్టర్ పేరు లేదా క్లినిక్ వెతకండి...':['डॉक्टर या क्लिनिक खोजें...','Search doctor or clinic...'],
+  'Rating':['रेटिंग','Rating'],'Distance':['दूरी','Distance'],'Fee':['शुल्क','Fee'],
+  'క్లినిక్స్ మ్యాప్':['क्लिनिक मैप','Clinic map'],
+  'LIVE DEMO':['लाइव डेमो','LIVE DEMO'],
+  'క్లినిక్స్ జాబితా':['क्लिनिक सूची','Clinic list'],
+  'మీ అపాయింట్‍మెంట్లు':['आपके अपॉइंटमेंट','Your appointments'],
+  '+ కొత్త అపాయింట్‍మెంట్':['+ नया अपॉइंटमेंट','+ New appointment'],
+  'మందులు & ఆర్డర్లు':['दवाएँ और ऑर्डर','Medicines & orders'],
+  'DELIVERY':['डिलीवरी','DELIVERY'],
+  'కార్ట్':['कार्ट','Cart'],
+  'ఆర్డర్ పెట్టండి':['ऑर्डर करें','Place order'],
+  'గత ఆర్డర్లు':['पिछले ऑर्डर','Previous orders'],
+  'ఆరోగ్య రికార్డులు':['स्वास्थ्य रिकॉर्ड','Health records'],
+  'PRIVATE':['निजी','PRIVATE'],
+  'పేరు / Title':['नाम / शीर्षक','Name / Title'],
+  'రకం / Type':['प्रकार / प्रकार','Type'],
+  'Prescription':['प्रिस्क्रिप्शन','Prescription'],'Lab report':['लैब रिपोर्ट','Lab report'],'Scan':['स्कैन','Scan'],'Other':['अन्य','Other'],
+  'తేదీ':['तारीख','Date'],
+  'ఫైల్ (ఐచ్ఛికం)':['फ़ाइल (वैकल्पिक)','File (optional)'],
+  'గమనిక':['नोट','Note'],
+  'రికార్డ్ జోడించండి':['रिकॉर्ड जोड़ें','Add record'],
+  'భద్రపరిచిన రికార్డులు':['सहेजे गए रिकॉर्ड','Saved records'],
+  'మందుల రిమైండర్లు':['दवा रिमाइंडर','Medicine reminders'],
+  'DAILY':['रोज़ाना','DAILY'],
+  'మందు పేరు':['दवा का नाम','Medicine name'],
+  'సమయం':['समय','Time'],
+  'రోజులు':['दिन','Days'],
+  'రోజూ':['रोज़','Every day'],'సోమ-శుక్ర':['सोम-शुक्र','Mon-Fri'],'ఆదివారం':['रविवार','Sunday'],
+  'రిమైండర్ జోడించండి':['रिमाइंडर जोड़ें','Add reminder'],
+  'చురుకైన రిమైండర్లు':['सक्रिय रिमाइंडर','Active reminders'],
+  'అత్యవసర సహాయం':['आपातकालीन मदद','Emergency assist'],
+  'లొకేషన్ షేర్ అవుతుంది. దగ్గరి ఆసుపత్రి, అంచనా సమయం మరియు అంబులెన్స్ కాల్.':['लोकेशन शेयर होगा। पास का अस्पताल, अनुमानित समय और एम्बुलेंस कॉल।','Location will be shared. Nearest hospital, ETA and ambulance call.'],
+  'దగ్గరి ఆసుపత్రి':['पास का अस्पताल','Nearest hospital'],
+  'Arogya General Hospital · 1.2 km':['अरोग्य जनरल हॉस्पिटल · 1.2 किमी','Arogya General Hospital · 1.2 km'],
+  'అంచనా రాక':['अनुमानित आगमन','Estimated arrival'],
+  '8 నిమిషాలు':['8 मिनट','8 minutes'],
+  'లొకేషన్':['लोकेशन','Location'],
+  'లొకేషన్ లేదు':['कोई लोकेशन नहीं','No location'],
+  '🎯 లొకేషన్ షేర్ చేయండి':['🎯 लोकेशन शेयर करें','🎯 Share location'],
+  'డెమో మాత్రమే. అసలు అత్యవసరంలో 108 కి కాల్ చేయండి.':['केवल डेमो। असली आपातकाल में 108 पर कॉल करें।','Demo only. In a real emergency, call 108.'],
+  'అత్యవసర కాంటాక్టులు':['आपातकालीन संपर्क','Emergency contacts'],
+  'SOS లాగ్':['SOS लॉग','SOS log'],
+  'నా ప్రొఫైల్ & ఆరోగ్య వివరాలు':['मेरी प्रोफ़ाइल और स्वास्थ्य जानकारी','My profile & health details'],
+  'పేరు':['नाम','Name'],'వయస్సు':['उम्र','Age'],'రక్త గ్రూపు':['रक्त समूह','Blood group'],'అలర్జీలు':['एलर्जी','Allergies'],'దీర్ఘకాలిక పరిస్థితులు':['दौर्घकालिक बीमारियाँ','Chronic conditions'],'అత్యవసర కాంటాక్ట్':['आपातकालीन संपर्क','Emergency contact'],'ఫోన్ నెంబర్':['फ़ोन नंबर','Phone number'],
+  'సేవ్ చేయండి':['सेव करें','Save'],
+  'వాయిస్ & యాక్సెసిబిలిటీ':['वॉइस और एक्सेसिबिलिटी','Voice & accessibility'],
+  'స్పీచ్ స్పీడ్':['स्पीच स्पीड','Speech speed'],
+  'టెస్ట్ చేయండి':['टेस्ट करें','Test'],
+  'డేటా రీసెట్ చేయండి':['डेटा रीसेट करें','Reset data'],
+  'LocalStorage లో భద్రపరచబడుతుంది':['LocalStorage में सहेजा जाता है','Stored in localStorage'],
+  'చ':['स','S'],
+  'Tap to speak':['बोलने के लिए टैप करें','Tap to speak']
+};
+var IXN={};Object.keys(IX).forEach(function(k){IXN[norm(k)]=IX[k]});
+function tx(s){var k=norm(s),v=IXN[k];if(!v)return s;var rep=lang==='hi'?v[0]:v[1];var m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/);return m?m[1]+rep+m[3]:rep}
+function applyI18n(){
+  if(lang==='te')return;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p)return NodeFilter.FILTER_REJECT;var tg=p.tagName;if(tg==='SCRIPT'||tg==='STYLE')return NodeFilter.FILTER_REJECT;return IXN[norm(n.nodeValue)]?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  var n;while((n=w.nextNode()))n.nodeValue=tx(n.nodeValue);
+  var els=document.querySelectorAll('[placeholder],[title],[aria-label]');
+  for(var i=0;i<els.length;i++){['placeholder','title','aria-label'].forEach(function(a){var v=els[i].getAttribute(a);if(v&&IXN[norm(v)])els[i].setAttribute(a,tx(v))})}
+}
+
 var DB=load()||{profile:{name:'',age:'',blood:'',allergy:'',condition:'',contact:'',phone:''},appointments:[],orders:[],records:[],reminders:[],notifications:[],sosLog:[],cart:{},theme:'light',zoom:1,contrast:false,rate:0.9};
 if(!DB.cart)DB.cart={};if(!DB.notifications)DB.notifications=[];if(!DB.sosLog)DB.sosLog=[];
 
@@ -463,7 +550,7 @@ function renderDashboard(){
 }
 
 /* ---------- assistant ---------- */
-function addMsg(role,text){var w=document.createElement('div');w.className='msg '+role;var a=document.createElement('div');a.className='av';a.textContent=role==='bot'?'స':'👤';var b=document.createElement('div');b.className='bubble';var l=document.createElement('b');l.textContent=role==='bot'?'SwasthyaVaani':tr('మీరు','आप','You');b.appendChild(l);var s=document.createElement('span');s.textContent=text;b.appendChild(s);w.appendChild(a);w.appendChild(b);$('chat').appendChild(w);$('chat').scrollTop=$('chat').scrollHeight}
+function addMsg(role,text){var w=document.createElement('div');w.className='msg '+role;var a=document.createElement('div');a.className='av';a.textContent=role==='bot'?tr('స','स','S'):'👤';var b=document.createElement('div');b.className='bubble';var l=document.createElement('b');l.textContent=role==='bot'?'SwasthyaVaani':tr('మీరు','आप','You');b.appendChild(l);var s=document.createElement('span');s.textContent=text;b.appendChild(s);w.appendChild(a);w.appendChild(b);$('chat').appendChild(w);$('chat').scrollTop=$('chat').scrollHeight}
 function bot(text){addMsg('bot',text);speak(text)}
 function user(text){addMsg('user',text)}
 function renderAssistant(){
@@ -603,7 +690,7 @@ function renderSettings(){
 
 /* ---------- global UI ---------- */
 function applyPrefs(){document.documentElement.setAttribute('data-theme',DB.theme);document.documentElement.setAttribute('data-contrast',DB.contrast?'high':'normal');document.body.style.zoom=DB.zoom||1;save()}
-function renderAll(){document.title='SwasthyaVaani · '+tr('స్వస్థ్యవాణి','स्वस्थ्यवाणी','SwasthyaVaani');renderNav();renderBell();renderSection(active)}
+function renderAll(){document.title='SwasthyaVaani · '+tr('స్వస్థ్యవాణి','स्वस्थ्यवाणी','SwasthyaVaani');document.documentElement.lang=lang;$('langs').querySelectorAll('button[data-lang]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===lang)});renderBell();navigate(active);applyI18n()}
 
 $('langs').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(!b)return;lang=b.getAttribute('data-lang');localStorage.setItem('sv-lang',lang);location.reload()});
 $('themeBtn').onclick=function(){DB.theme=DB.theme==='dark'?'light':'dark';applyPrefs();renderSettings()};
