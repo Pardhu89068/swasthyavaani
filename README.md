@@ -16,11 +16,7 @@ docker compose up --build      # http://localhost:8080
 
 # Option C: GitHub Pages
 # Repo → Settings → Pages → Deploy from a branch → main / root
-# https://pardhu89068.github.io/swasthyavaani/
-```
-
-## The 10 sections
-
+https://pardhu89068.github.io/swasthyavaani/
 | Section | What it does |
 | --- | --- |
 | 🏠 **Dashboard** | KPIs, recent activity, rotating health tip, quick actions |
